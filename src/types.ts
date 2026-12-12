@@ -1,15 +1,24 @@
+export type ImageAsset = {
+  src: string
+  alt: string
+}
+
+export type UserSummary = {
+  username: string
+  name: string
+  avatar: ImageAsset | null
+}
+
 export type Comment = {
   id: string
-  author: string
+  author: UserSummary
   body: string
-  avatarUrl: string | null
 }
 
 export type Post = {
   id: string
-  name: string
+  author: UserSummary
   title: string
-  imageUrl: string | null
-  avatarUrl: string | null
+  image: ImageAsset
   comments: Comment[]
 }

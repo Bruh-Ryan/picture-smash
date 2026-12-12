@@ -7,11 +7,11 @@ export type CommentListProps = {
 
 export function CommentList({ comments }: CommentListProps) {
   if (comments.length === 0) {
-    return <p className="text-sm text-zinc-500">No comments yet.</p>
+    return <p className="text-sm text-muted">No comments yet.</p>
   }
 
   return (
-    <div className="space-y-4">
+    <div className="divide-y divide-border">
       {comments.map((comment) => (
         <CommentCard key={comment.id} comment={comment} />
       ))}

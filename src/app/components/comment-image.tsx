@@ -1,29 +1,22 @@
-import Image from "next/image";
+import Image from "next/image"
 
-type CommentSectionImages = {
-  image_url: string | null;
-  alt: string;
-};
-
-export default function CommentImage({
-  image_url,
-  alt,
-}: {
-  image_url: string | null;
-  alt: string;
-}) {
-  if (!image_url) return null;
-
-  return (
-    <div className="w-full p-4 flex justify-center">
-      <div className="relative aspect-square w- 4 rounded-[20%] border border-white/15 bg-yellow-900 overflow-hidden mx-auto">
-        <img
-          src={image_url}
-          alt={alt}
-          className="w-full h-full object-cover text-xs text-zinc-400 p-4"
-        />
-      </div>
-    </div>
-  );
+type CommentImageProps = {
+  imageUrl: string | null
+  alt: string
 }
 
+export default function CommentImage({ imageUrl, alt }: CommentImageProps) {
+  return (
+    <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+      {imageUrl && (
+        <Image
+          src={imageUrl}
+          alt={alt}
+          fill
+          sizes="24px"
+          className="object-cover"
+        />
+      )}
+    </div>
+  )
+}

@@ -1,5 +1,19 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Setup
+
+1. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and publishable key.
+2. Run `supabase/migrations/20261212000000_init.sql` in the Supabase SQL Editor (or with the CLI).
+3. In Supabase, add your app URL (for example `http://localhost:3000`) to Authentication → URL Configuration, and decide whether email confirmation is required.
+4. Start the dev server:
+
+```bash
+npm run dev
+```
+
+Accounts, posts, comments, and photo uploads use Supabase Auth, Postgres, and Storage.
+
+
 ## Getting Started
 
 First, run the development server:
